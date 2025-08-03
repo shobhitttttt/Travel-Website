@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Travel Vlog</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+        }
+        .vlog-card-hover {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .vlog-card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .form-input {
+            @apply w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- 
+        NOTE ON PROJECT STRUCTURE:
+        For a production environment, this project would be organized into separate folders.
+        /
+        ├── frontend/
+        │   ├── index.html      (This file, separated from backend logic)
+        │   ├── about.html
+        │   ├── contact.html
+        │   └── assets/
+        │       └── js/script.js (The JavaScript logic)
+        ├── backend/
+        │   ├── server.js       (Node.js/Express server code)
+        │   └── db.json         (The data source)
+        └── package.json
+    -->
+
+    <!-- 
+    ================================================================
+    SIMULATED BACKEND DATA (db.json)
+    ================================================================
+    This script tag simulates a JSON file database. In a real application,
+    the frontend would fetch this data from a backend API.
+    -->
+    <script id="backend-data">
+        const vlogData = [
+            {
+                id: 1,
+                title: "Exploring the Mountains of Switzerland",
+                date: "2024-07-15",
+                description: "A breathtaking journey through the Swiss Alps. We hiked to stunning viewpoints, tried local cheese, and took a scenic train ride through the mountains.",
+                thumbnailUrl: "https://images.pexels.com/photos/1903702/pexels-photo-1903702.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+                videoUrl: "https://www.youtube.com/embed/zpOULjyy-n8?si=n24i-R4a4g5q-z7a",
+                featured: true
+            },
+            {
+                id: 2,
+                title: "A Week in Tokyo: Neon Lights & Ancient Temples",
+                date: "2024-06-28",
+                description: "From the bustling Shibuya Crossing to the serene Meiji Shrine, join us as we explore the vibrant culture, delicious food, and unique experiences of Tokyo.",
+                thumbnailUrl: "https://images.pexels.com/photos/236814/pexels-photo-236814.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+                videoUrl: "https://www.youtube.com/embed/G5RpJwCJDqc?si=pZ7v-q7o-q8y-z7a",
+                featured: false
+            },
+            {
+                id: 3,
+                title: "Coastal Drive Through California's Big Sur",
+                date: "2024-06-10",
+                description: "Cruising down Highway 1 with incredible ocean views, iconic bridges, and hidden beaches. A must-do road trip for any travel enthusiast.",
+                thumbnailUrl: "https://images.pexels.com/photos/4171211/pexels-photo-4171211.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1", // Updated URL
+                videoUrl: "https://www.youtube.com/embed/3-p2s42viIm?si=r3t-y-u9-i-o-p-q",
+                featured: false
+            },
+            {
+                id: 4,
+                title: "The Ancient Wonders of Rome, Italy",
+                date: "2024-05-22",
+                description: "Walking through history at the Colosseum, Roman Forum, and Pantheon. Plus, we find the best gelato and pasta in the city!",
+                thumbnailUrl: "https://images.pexels.com/photos/1797161/pexels-photo-1797161.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+                videoUrl: "https://www.youtube.com/embed/916ilq_iG3o?si=a-b-c-d-e-f-g-h",
+                featured: false
+            },
+             {
+                id: 5,
+                title: "Safari Adventure in the Serengeti",
+                date: "2024-04-18",
+                description: "An unforgettable safari experience, witnessing the great migration and spotting the 'Big Five' in Tanzania's Serengeti National Park.",
+                thumbnailUrl: "https://images.pexels.com/photos/3935702/pexels-photo-3935702.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1", // Updated URL
+                videoUrl: "https://www.youtube.com/embed/F9BvH4iI4pE?si=x-y-z-a-b-c-d-e",
+                featured: false
+            }
+        ];
+    </script>
+
+    <!-- 
+    ================================================================
+    EXAMPLE BACKEND SERVER CODE (server.js)
+    ================================================================
+    This comment block contains example Node.js/Express code for the backend.
+    This would be saved as `server.js` in a `backend` folder.
+    /*
+        const express = require('express');
+        const cors = require('cors');
+        const fs = require('fs');
+        const path = require('path');
+
+        const app = express();
+        const PORT = process.env.PORT || 3000;
+
+        // Middleware
+        app.use(cors());
+        app.use(express.json()); 
+
+        // API route to get all vlogs
+        app.get('/api/vlogs', (req, res) => {
+            fs.readFile(path.join(__dirname, 'db.json'), 'utf8', (err, data) => {
+                if (err) return res.status(500).json({ message: "Error reading vlog data." });
+                res.json(JSON.parse(data));
+            });
+        });
+
+        // API route to get a single vlog by ID
+        app.get('/api/vlogs/:id', (req, res) => {
+            const vlogId = parseInt(req.params.id, 10);
+            fs.readFile(path.join(__dirname, 'db.json'), 'utf8', (err, data) => {
+                if (err) return res.status(500).json({ message: "Error reading vlog data." });
+                const vlogs = JSON.parse(data);
+                const vlog = vlogs.find(v => v.id === vlogId);
+                if (vlog) res.json(vlog);
+                else res.status(404).json({ message: "Vlog not found." });
+            });
+        });
+
+        app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+    */
+    -->
+
+    <!-- Main Container -->
+    <div id="app-container" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Navigation Bar -->
+        <header class="py-6">
+            <nav class="flex justify-between items-center">
+                <a href="?" class="text-2xl font-bold text-indigo-600">
+                    TravelVlog
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="?" class="text-gray-600 hover:text-indigo-600 transition-colors">Home</a>
+                    <a href="?page=about" class="text-gray-600 hover:text-indigo-600 transition-colors">About</a>
+                    <a href="?page=contact" class="text-gray-600 hover:text-indigo-600 transition-colors">Contact</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-600 hover:text-indigo-600 focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    </button>
+                </div>
+            </nav>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4">
+                <a href="?" class="block py-2 px-4 text-sm text-gray-600 hover:bg-indigo-50 rounded">Home</a>
+                <a href="?page=about" class="block py-2 px-4 text-sm text-gray-600 hover:bg-indigo-50 rounded">About</a>
+                <a href="?page=contact" class="block py-2 px-4 text-sm text-gray-600 hover:bg-indigo-50 rounded">Contact</a>
+            </div>
+        </header>
+
+        <main id="main-content">
+            <!-- Content is dynamically rendered here by JavaScript -->
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-16 py-8 border-t border-gray-200">
+            <div class="text-center text-gray-500">
+                <p>&copy; 2024 TravelVlog. All Rights Reserved.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- 
+    ================================================================
+    FRONTEND JAVASCRIPT LOGIC (script.js)
+    ================================================================
+    This script handles page rendering based on URL parameters.
+    -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mainContent = document.getElementById('main-content');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            // --- API Simulation ---
+            // In a real app, these would be fetch() calls to a backend API.
+            const api = {
+                getAllVlogs: () => Promise.resolve(vlogData),
+                getVlogById: (id) => Promise.resolve(vlogData.find(vlog => vlog.id === id))
+            };
+
+            // --- Simple Client-Side Router ---
+            const renderPage = async () => {
+                const params = new URLSearchParams(window.location.search);
+                const page = params.get('page');
+                const vlogId = params.get('id');
+
+                if (page === 'about') {
+                    renderAboutPage();
+                } else if (page === 'contact') {
+                    renderContactPage();
+                } else if (vlogId) {
+                    await renderVlogDetailPage(parseInt(vlogId, 10));
+                } else {
+                    await renderHomePage();
+                }
+            };
+
+            // --- Page Rendering Functions ---
+
+            const renderHomePage = async () => {
+                const vlogs = await api.getAllVlogs();
+                const featuredVlog = vlogs.find(v => v.featured) || vlogs[0];
+                const recentVlogs = vlogs.filter(v => v.id !== featuredVlog.id);
+
+                mainContent.innerHTML = `
+                    <section id="featured">
+                        <h1 class="text-3xl font-bold text-gray-900 mb-4">Featured Vlog</h1>
+                        <a href="?id=${featuredVlog.id}" class="block group">
+                            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                                <img src="${featuredVlog.thumbnailUrl}" alt="${featuredVlog.title}" class="w-full h-64 md:h-96 object-cover group-hover:scale-105 transition-transform duration-300">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                                <div class="absolute bottom-0 left-0 p-6 md:p-8">
+                                    <h2 class="text-2xl md:text-4xl font-bold text-white">${featuredVlog.title}</h2>
+                                    <p class="text-white/80 mt-2 hidden md:block max-w-2xl">${featuredVlog.description}</p>
+                                </div>
+                            </div>
+                        </a>
+                    </section>
+                    <section id="recent-vlogs" class="mt-16">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6">Recent Vlogs</h2>
+                        <div id="vlog-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+                    </section>
+                `;
+
+                const vlogList = document.getElementById('vlog-list');
+                recentVlogs.forEach(vlog => {
+                    const card = document.createElement('div');
+                    card.className = 'vlog-card-hover bg-white rounded-lg shadow-md overflow-hidden';
+                    card.innerHTML = `
+                        <a href="?id=${vlog.id}" class="block">
+                            <img src="${vlog.thumbnailUrl}" alt="${vlog.title}" class="w-full h-48 object-cover">
+                            <div class="p-5">
+                                <p class="text-sm text-gray-500 mb-1">${new Date(vlog.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                                <h3 class="text-lg font-semibold text-gray-800 leading-tight truncate">${vlog.title}</h3>
+                                <p class="text-gray-600 mt-2 text-sm leading-relaxed h-20 overflow-hidden">${vlog.description}</p>
+                            </div>
+                        </a>
+                    `;
+                    vlogList.appendChild(card);
+                });
+            };
+
+            const renderVlogDetailPage = async (id) => {
+                const vlog = await api.getVlogById(id);
+                if (!vlog) {
+                    mainContent.innerHTML = `<p class="text-center text-red-500">Vlog not found. <a href="?" class="text-indigo-600 hover:underline">Go back home</a>.</p>`;
+                    return;
+                }
+                mainContent.innerHTML = `
+                    <article class="max-w-4xl mx-auto">
+                        <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2">${vlog.title}</h1>
+                        <p class="text-gray-500 mb-6">${new Date(vlog.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                        <div class="aspect-w-16 aspect-h-9 rounded-lg overflow-hidden shadow-lg mb-8">
+                             <iframe class="w-full h-full" src="${vlog.videoUrl}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        </div>
+                        <div class="prose lg:prose-xl max-w-none text-gray-700 leading-relaxed">
+                            <p>${vlog.description.replace(/\n/g, '<br>')}</p>
+                        </div>
+                        <div class="mt-12">
+                            <a href="?" class="text-indigo-600 hover:text-indigo-800 transition-colors">&larr; Back to all vlogs</a>
+                        </div>
+                    </article>
+                `;
+            };
+
+            const renderAboutPage = () => {
+                mainContent.innerHTML = `
+                    <div class="max-w-4xl mx-auto py-8">
+                        <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">About TravelVlog</h1>
+                        <div class="prose lg:prose-lg max-w-none text-gray-700 leading-relaxed space-y-4">
+                            <p>Welcome to TravelVlog, your ultimate destination for cinematic travel stories from around the globe. Our mission is to inspire you to explore new places, experience different cultures, and create unforgettable memories.</p>
+                            <p>Founded by a team of passionate travelers and filmmakers, we believe that travel is more than just visiting a new place; it's about the stories we collect and the perspectives we gain. We journey to the far corners of the world to bring you high-quality vlogs that are both entertaining and informative.</p>
+                            <p>Join us as we uncover hidden gems, conquer epic landscapes, and connect with people from all walks of life. We hope our adventures ignite your own wanderlust!</p>
+                        </div>
+                    </div>
+                `;
+            };
+
+            const renderContactPage = () => {
+                mainContent.innerHTML = `
+                    <div class="max-w-xl mx-auto py-8">
+                        <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4 text-center">Get In Touch</h1>
+                        <p class="text-gray-600 text-center mb-8">Have a question, suggestion, or just want to say hello? We'd love to hear from you!</p>
+                        <form id="contact-form" class="space-y-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+                                <input type="text" id="name" name="name" class="form-input mt-1" required>
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                                <input type="email" id="email" name="email" class="form-input mt-1" required>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-gray-700">Message</label>
+                                <textarea id="message" name="message" rows="4" class="form-input mt-1" required></textarea>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="inline-flex justify-center py-2 px-6 border border-transparent shadow-sm text-base font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                                    Send Message
+                                </button>
+                            </div>
+                        </form>
+                        <div id="form-feedback" class="text-center mt-4"></div>
+                    </div>
+                `;
+                
+                // Add form submission logic
+                const contactForm = document.getElementById('contact-form');
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const feedback = document.getElementById('form-feedback');
+                    feedback.textContent = 'Thank you for your message! We will get back to you soon.';
+                    feedback.className = 'text-green-600';
+                    contactForm.reset();
+                });
+            };
+
+            // --- Event Listeners ---
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Initial page load
+            renderPage();
+        });
+    </script>
+</body>
+</html>
